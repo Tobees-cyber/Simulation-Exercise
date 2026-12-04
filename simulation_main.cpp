@@ -20,7 +20,8 @@ int main() {
         0.9f,
         90.0f, 
         84000000LL,
-        357588LL
+        357588LL,
+        {"USA"}
         };
     state.push_back(germany);
 
@@ -32,7 +33,8 @@ int main() {
         0.85f,
         95.0f, 
         335000000LL,
-        9834000LL
+        9834000LL,
+        {"Deutschland"}
         };
     state.push_back(united_states_amerika);
     
@@ -46,6 +48,7 @@ int main() {
         92.0f,
         1411000000LL,    // population (LL signalisiert dem Compiler ein long long)
         9597000LL,
+        {"Russland"}
     });
 
     state.push_back({
@@ -56,7 +59,20 @@ int main() {
         0.95f,
         60.0f,
         144000000LL,
-        17098246LL
+        17098246LL,
+        {"China"}
+    });
+
+    state.push_back({
+        "Frankreich",
+        65,
+        0.75f,
+        0.1f,
+        0.85f,
+        85.0f,
+        68000000LL,
+        551695LL,
+        {"Deutschland"}   
     });
 
     int round = 1;
@@ -73,7 +89,18 @@ int main() {
             std::cout << state[i].name << " | Wirtschaft: " << state[i].economic_strength 
                       << " | Territorium: " << state[i].territory 
                       << " | Stabilität: " << state[i].political_stability
-                      << " | Militär: " << state[i].get_effective_military() << "\n";
+                      << " | Militär: " << state[i].get_effective_military() 
+                      << " | Allianz: ";
+
+            if (state[i].allies.empty()) {
+                std::cout << "keine";
+            } else {
+                for (size_t j = 0; j < state[i].allies.size(); ++j) {
+                    if (j > 0) std::cout << ", ";
+                    std::cout << state[i].allies[j];
+                }
+            }
+            std::cout << "\n";
         }
 
         if (!auto_mode) {

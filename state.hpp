@@ -2,6 +2,7 @@
 #pragma once
 
 #include <string>
+#include <vector>
 
 struct State {
     std::string name;
@@ -15,6 +16,9 @@ struct State {
 
     // Struct-Methode 
     float get_effective_military() const {
-        return base_military * (political_stability + foreign_support);
+        float econ_factor = economic_strength / 100.0f;
+        return base_military * (political_stability + foreign_support) * econ_factor;
     }
+
+    std::vector<std::string> allies;
 };
